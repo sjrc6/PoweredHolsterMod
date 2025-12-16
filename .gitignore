@@ -1,0 +1,7 @@
+/build/obj
+/build/bin
+/build/.vs
+/Examples
+PoweredHolsterRebuiltData.txt
+PoweredHolsterRebuilt.pdb
+PoweredHolsterRebuilt.dll
