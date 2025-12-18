@@ -38,9 +38,9 @@ namespace DuckGame
             if (gameLevel == null)
                 return;
 
-            EnsurePowerHolsters(gameLevel);
+            bool allDucksPowered = EnsurePowerHolsters(gameLevel);
 
-            if (GameMode.started)
+            if (GameMode.started && allDucksPowered)
                 _finishedForLevel = true;
         }
 
@@ -52,12 +52,16 @@ namespace DuckGame
         {
         }
 
-        private static void EnsurePowerHolsters(Level level)
+        private static bool EnsurePowerHolsters(Level level)
         {
             List<Duck> ducks = new List<Duck>();
             foreach (Duck duck in level.things[typeof(Duck)])
                 ducks.Add(duck);
 
+            if (ducks.Count == 0)
+                return false;
+
+            bool allDucksPowered = true;
             foreach (Duck duck in ducks)
             {
                 if (duck == null)
@@ -67,6 +71,7 @@ namespace DuckGame
                 if (existing is PowerHolster)
                     continue;
 
+                allDucksPowered = false;
                 if (existing != null)
                 {
                     duck.Unequip(existing);
@@ -77,7 +82,8 @@ namespace DuckGame
                 Level.Add(powerHolster);
                 duck.Equip(powerHolster, makeSound: false);
             }
+
+            return allDucksPowered;
         }
     }
 }
-
